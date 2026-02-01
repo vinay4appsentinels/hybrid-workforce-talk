@@ -1,10 +1,10 @@
 ---
 slide: 15
-section: 3
+section: Hybrid Design
 template: quote
 ---
 
-# Principle #1: Accountability Stays Human
+# Framework: Accountability
 
 > AI executes
 > Humans are accountable

@@ -1,6 +1,6 @@
 ---
 slide: 19
-section: 3
+section: Hybrid Design
 template: closing
 ---
 

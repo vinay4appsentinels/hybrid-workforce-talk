@@ -1,15 +1,11 @@
 ---
 slide: 6
-section: 1
-template: flow
+section: AI as Co-Worker
+template: image
 ---
 
 # From Traditional SDLC to Agentic SDLC
 
-## Flow
-1. Define Intent | Human sets goals
-2. Execute | AI builds and tests
-3. Iterate | AI refines
-4. Review | Human approves
+![SDLC Transformation](agentic-workflow.PNG)
 
-*This is delegation, not automation*
+*Source: Anthropic 2026 Agentic Coding Trends Report*

@@ -9,7 +9,7 @@ async function createPresentation() {
     pptx.title = 'The Hybrid Workforce: Managing Teams of Humans and AI Agents';
     pptx.subject = 'Expert Talk - Case Study';
 
-    const slidesDir = '/home/vinay/workspace/hybrid work force/slides';
+    const slidesDir = '/tmp/hybrid-workforce/slides';
 
     const slideFiles = [
         'slide01-title.html',
@@ -45,7 +45,7 @@ async function createPresentation() {
         }
     }
 
-    const outputPath = '/home/vinay/workspace/hybrid work force/hybrid-workforce.pptx';
+    const outputPath = '/tmp/hybrid-workforce/hybrid-workforce.pptx';
     await pptx.writeFile({ fileName: outputPath });
     console.log(`\nPresentation created: ${outputPath}`);
 }

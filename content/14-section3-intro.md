@@ -1,6 +1,6 @@
 ---
 slide: 14
-section: 3
+section: Hybrid Design
 template: quote
 ---
 

@@ -1,6 +1,6 @@
 ---
 slide: 3
-section: 1
+section: AI as Co-Worker
 template: comparison
 ---
 

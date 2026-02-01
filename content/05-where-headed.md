@@ -1,6 +1,6 @@
 ---
 slide: 5
-section: 1
+section: AI as Co-Worker
 template: quote-with-bullets
 ---
 

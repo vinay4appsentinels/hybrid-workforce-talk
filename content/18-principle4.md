@@ -1,10 +1,10 @@
 ---
 slide: 18
-section: 3
+section: Hybrid Design
 template: quote-with-bullets
 ---
 
-# Principle #4: Managers Become Orchestrators
+# Framework: Orchestration
 
 > From supervision to orchestration
 

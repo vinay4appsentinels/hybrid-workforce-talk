@@ -1,10 +1,10 @@
 ---
 slide: 10
-section: 2
+section: Management Gap
 template: quote-with-bullets
 ---
 
-# Challenge #1: Process No Longer Fits
+# Gap: Process
 
 > Workflows were designed for people
 > AI ignores handoffs and silos

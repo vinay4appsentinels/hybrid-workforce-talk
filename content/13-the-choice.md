@@ -1,6 +1,6 @@
 ---
 slide: 13
-section: 2
+section: Management Gap
 template: quote
 ---
 

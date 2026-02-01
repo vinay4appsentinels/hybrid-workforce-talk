@@ -1,10 +1,10 @@
 ---
 slide: 11
-section: 2
+section: Management Gap
 template: quote-with-bullets
 ---
 
-# Challenge #2: Accountability Becomes Unclear
+# Gap: Accountability
 
 > AI produces outcomes
 > Humans still own responsibility

@@ -1,10 +1,10 @@
 ---
 slide: 16
-section: 3
+section: Hybrid Design
 template: comparison
 ---
 
-# Principle #2: Define Clear Roles
+# Framework: Roles
 
 ## Humans
 - Judgment

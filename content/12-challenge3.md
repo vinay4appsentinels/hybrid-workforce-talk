@@ -1,10 +1,10 @@
 ---
 slide: 12
-section: 2
+section: Management Gap
 template: quote-with-bullets
 ---
 
-# Challenge #3: Managers Aren't Trained for This
+# Gap: Skills
 
 > Managing humans is not equal to managing AI agents
 

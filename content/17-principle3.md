@@ -1,10 +1,10 @@
 ---
 slide: 17
-section: 3
+section: Hybrid Design
 template: quote-with-bullets
 ---
 
-# Principle #3: Rules Before Scale
+# Framework: Guardrails
 
 > Freedom inside a framework
 
