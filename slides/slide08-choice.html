@@ -18,20 +18,29 @@ body {
 }
 .logo { height: 24pt; }
 .content {
-  flex: 1; padding: 40pt 60pt;
+  flex: 1; padding: 20pt 50pt;
   display: flex; flex-direction: column; justify-content: center;
 }
 h2 {
-  color: #1a202c; font-size: 32pt; font-weight: bold;
-  margin: 0 0 30pt 0;
+  color: #1a202c; font-size: 28pt; font-weight: bold;
+  margin: 0 0 16pt 0;
 }
 .quote-box {
   border-left: 6pt solid #3182ce; padding-left: 24pt;
-  margin: 0;
+  margin: 0 0 20pt 0;
 }
 .quote {
-  color: #2d3748; font-size: 28pt; font-weight: 600;
-  margin: 0; line-height: 1.5;
+  color: #2d3748; font-size: 22pt; font-weight: 600;
+  margin: 0; line-height: 1.4;
+}
+ul { list-style: none; margin: 0; padding: 0; }
+li {
+  color: #4a5568; font-size: 16pt; padding: 6pt 0;
+  display: flex; align-items: center;
+}
+.bullet {
+  background: #3182ce; width: 10pt; height: 10pt;
+  margin-right: 16pt;
 }
 </style>
 </head>
@@ -43,9 +52,14 @@ h2 {
 <div class="content">
   <h2>The Choice</h2>
   <div class="quote-box">
-    <p class="quote">You can't stop the hybrid workforce</p>
-    <p class="quote">You can only design for it</p>
+    <p class="quote">You can't stop the hybrid workforce — you can only design for it</p>
   </div>
+  <ul>
+    <li><div class="bullet"></div>Your teams are already using AI (with or without policy)</li>
+    <li><div class="bullet"></div>Fighting it creates shadow AI and more risk</li>
+    <li><div class="bullet"></div>Ignoring it means chaos, not control</li>
+    <li><div class="bullet"></div>Intentional design is the only path forward</li>
+  </ul>
 </div>
 </body>
 </html>
