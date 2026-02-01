@@ -8,4 +8,4 @@ template: title
 
 ## Managing Teams of Humans and AI Agents
 
-Expert Talk | Case Study | 15 minutes
+Vinay Patil | Director of Engineering | AppSentinels
