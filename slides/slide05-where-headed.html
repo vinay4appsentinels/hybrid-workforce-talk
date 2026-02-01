@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+html { background: #ffffff; }
+body {
+  width: 720pt; height: 405pt; margin: 0; padding: 0;
+  background: #f8fafc; font-family: Arial, sans-serif;
+  display: flex; flex-direction: column;
+}
+.top-bar {
+  background: #dbeafe; padding: 12pt 40pt;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.section-tag {
+  background: #1e40af; color: #ffffff; padding: 6pt 14pt;
+  font-size: 10pt; font-weight: bold; text-transform: uppercase;
+}
+.logo { height: 24pt; }
+.content {
+  flex: 1; padding: 30pt 60pt;
+  display: flex; flex-direction: column; justify-content: center;
+}
+h2 {
+  color: #1a202c; font-size: 32pt; font-weight: bold;
+  margin: 0 0 24pt 0;
+}
+.quote-box {
+  border-left: 6pt solid #3182ce; padding-left: 24pt;
+  margin: 0 0 30pt 0;
+}
+.quote {
+  color: #2d3748; font-size: 24pt; font-weight: 600;
+  margin: 0;
+}
+ul { list-style: none; margin: 0; padding: 0; }
+li {
+  color: #4a5568; font-size: 20pt; padding: 12pt 0;
+  display: flex; align-items: center;
+}
+.bullet {
+  background: #3182ce; width: 10pt; height: 10pt;
+  margin-right: 16pt;
+}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <div class="section-tag"><p>Section 1</p></div>
+  <img src="logo.png" class="logo">
+</div>
+<div class="content">
+  <h2>Where This Is Headed</h2>
+  <div class="quote-box">
+    <p class="quote">From prompting to assigning</p>
+  </div>
+  <ul>
+    <li><div class="bullet"></div>Humans define intent</li>
+    <li><div class="bullet"></div>AI executes end-to-end</li>
+    <li><div class="bullet"></div>Humans approve</li>
+  </ul>
+</div>
+</body>
+</html>

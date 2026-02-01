@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+html { background: #ffffff; }
+body {
+  width: 720pt; height: 405pt; margin: 0; padding: 0;
+  background: #f8fafc; font-family: Arial, sans-serif;
+  display: flex; flex-direction: column;
+}
+.top-bar {
+  background: #dbeafe; padding: 12pt 40pt;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.section-tag {
+  background: #1e40af; color: #ffffff; padding: 6pt 14pt;
+  font-size: 10pt; font-weight: bold; text-transform: uppercase;
+}
+.logo { height: 24pt; }
+.content {
+  flex: 1; padding: 20pt 50pt;
+  display: flex; flex-direction: column;
+}
+h2 {
+  color: #1a202c; font-size: 28pt; font-weight: bold;
+  margin: 0 0 20pt 0;
+}
+.comparison {
+  display: flex; gap: 30pt; flex: 1;
+}
+.box {
+  flex: 1; background: #ffffff; padding: 18pt;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.box.tool { border-top: 5pt solid #718096; }
+.box.coworker { border-top: 5pt solid #3182ce; }
+h3 {
+  color: #1a202c; font-size: 22pt; font-weight: bold;
+  margin: 0 0 14pt 0;
+}
+ul { list-style: none; margin: 0; padding: 0; }
+li {
+  color: #4a5568; font-size: 16pt; padding: 8pt 0;
+  border-bottom: 1pt solid #e2e8f0;
+}
+li:last-child { border-bottom: none; }
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <div class="section-tag"><p>Section 1</p></div>
+  <img src="logo.png" class="logo">
+</div>
+<div class="content">
+  <h2>Tool vs Co-Worker</h2>
+  <div class="comparison">
+    <div class="box tool">
+      <h3>Tool</h3>
+      <ul>
+        <li>Reactive</li>
+        <li>On-demand</li>
+        <li>Human executes</li>
+      </ul>
+    </div>
+    <div class="box coworker">
+      <h3>Co-Worker</h3>
+      <ul>
+        <li>Assigned work</li>
+        <li>Proactive</li>
+        <li>Human reviews</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</body>
+</html>

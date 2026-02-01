@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Hybrid Workforce: Managing Teams of Humans and AI Agents</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            color: #2d3748;
+            overflow: hidden;
+        }
+
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding: 60px 80px;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f4f8 100%);
+            position: absolute;
+            top: 0;
+            left: 0;
+            flex-direction: column;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        .logo {
+            position: absolute;
+            top: 30px;
+            left: 40px;
+            height: 40px;
+        }
+
+        .slide-number {
+            position: absolute;
+            bottom: 30px;
+            right: 40px;
+            font-size: 14px;
+            color: #718096;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #e2e8f0;
+            color: #4a5568;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+        }
+
+        .section-tag.section-1 {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .section-tag.section-2 {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .section-tag.section-3 {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 52px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 42px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 30px;
+            line-height: 1.3;
+        }
+
+        .subtitle {
+            font-size: 24px;
+            color: #4a5568;
+            margin-bottom: 40px;
+        }
+
+        blockquote {
+            font-size: 36px;
+            font-weight: 600;
+            color: #2d3748;
+            border-left: 4px solid #3182ce;
+            padding-left: 30px;
+            margin: 30px 0;
+            line-height: 1.4;
+        }
+
+        .highlight {
+            color: #3182ce;
+            font-style: italic;
+            font-size: 24px;
+            margin-top: 20px;
+        }
+
+        .comparison {
+            display: flex;
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        .comparison-box {
+            flex: 1;
+            padding: 40px;
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .comparison-box h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #1a202c;
+        }
+
+        .comparison-box.tool {
+            border-top: 4px solid #718096;
+        }
+
+        .comparison-box.coworker {
+            border-top: 4px solid #3182ce;
+        }
+
+        .comparison-box.human {
+            border-top: 4px solid #38a169;
+        }
+
+        .comparison-box.ai {
+            border-top: 4px solid #805ad5;
+        }
+
+        .comparison-box ul {
+            list-style: none;
+        }
+
+        .comparison-box li {
+            font-size: 22px;
+            padding: 12px 0;
+            color: #4a5568;
+            display: flex;
+            align-items: center;
+        }
+
+        .comparison-box li::before {
+            content: "•";
+            color: #3182ce;
+            font-weight: bold;
+            font-size: 24px;
+            margin-right: 15px;
+        }
+
+        .bullet-list {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .bullet-list li {
+            font-size: 26px;
+            padding: 15px 0;
+            color: #4a5568;
+            display: flex;
+            align-items: center;
+        }
+
+        .bullet-list li::before {
+            content: "•";
+            color: #3182ce;
+            font-weight: bold;
+            font-size: 28px;
+            margin-right: 20px;
+        }
+
+        .title-slide {
+            text-align: center;
+            justify-content: center;
+        }
+
+        .title-slide h1 {
+            font-size: 56px;
+            margin-bottom: 30px;
+        }
+
+        .title-slide .meta {
+            font-size: 18px;
+            color: #718096;
+            margin-top: 40px;
+        }
+
+        .section-intro {
+            text-align: center;
+        }
+
+        .section-intro h2 {
+            font-size: 48px;
+        }
+
+        .speaker-notes {
+            display: none;
+        }
+
+        .nav-controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            background: #3182ce;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: #2c5282;
+        }
+
+        .nav-btn:disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: #3182ce;
+            transition: width 0.3s ease;
+            z-index: 100;
+        }
+
+        .agentic-diagram {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 40px;
+            margin-top: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .agentic-flow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .flow-step {
+            text-align: center;
+            padding: 20px;
+            flex: 1;
+        }
+
+        .flow-step .icon {
+            width: 60px;
+            height: 60px;
+            background: #ebf8ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 24px;
+        }
+
+        .flow-step.human-step .icon {
+            background: #d1fae5;
+        }
+
+        .flow-step.ai-step .icon {
+            background: #e9d8fd;
+        }
+
+        .flow-step h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+
+        .flow-step p {
+            font-size: 13px;
+            color: #718096;
+        }
+
+        .flow-arrow {
+            font-size: 24px;
+            color: #cbd5e0;
+        }
+
+        .big-text {
+            font-size: 32px;
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        /* Invisible click areas for navigation */
+        .click-prev, .click-next {
+            position: fixed;
+            top: 0;
+            width: 15%;
+            height: 100%;
+            z-index: 50;
+            cursor: pointer;
+        }
+
+        .click-prev {
+            left: 0;
+        }
+
+        .click-next {
+            right: 0;
+        }
+
+        @media (max-width: 1024px) {
+            .slide {
+                padding: 40px;
+            }
+
+            h1 {
+                font-size: 40px;
+            }
+
+            h2 {
+                font-size: 32px;
+            }
+
+            blockquote {
+                font-size: 28px;
+            }
+
+            .comparison {
+                flex-direction: column;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progress"></div>
+
+    <div class="presentation">
+        <!-- Title Slide -->
+        <div class="slide active">
+            <img src="https://appsentinels.ai/wp-content/uploads/AppSentinels-logo2.png" alt="AppSentinels" class="logo">
+            <div class="slide-content title-slide">
+                <h1>The Hybrid Workforce</h1>
+                <p class="subtitle">Managing Teams of Humans and AI Agents</p>
+                <p class="meta">Expert Talk | Case Study | 15 minutes</p>
+            </div>
+            <div class="slide-number">1 / 19</div>
+        </div>
+
+        <!-- Section 1: AI Is Not Just a Tool -->
+
+        <!-- Slide 1.1 -->
+        <div class="slide">
+            <img src="https://appsentinels.ai/wp-content/uploads/AppSentinels-logo2.png" alt="AppSentinels" class="logo">
+            <div class="slide-content">
+                <span class="section-tag section-1">Section 1</span>
+                <h2>The Shift We're Actually Experiencing</h2>
+                <blockquote>
+                    AI is no longer something we "use"<br>
+                    It's something we delegate to
+                </blockquote>
+                <p class="highlight">From tools → teammates</p>
+            </div>
+            <div class="slide-number">2 / 19</div>
+        </div>
+
+        <!-- Slide 1.2 -->
+        <div class="slide">
+            <img src="https://appsentinels.ai/wp-content/uploads/AppSentinels-logo2.png" alt="AppSentinels" class="logo">
+            <div class="slide-content">
+                <span class="section-tag section-1">Section 1</span>
+                <h2>Tool vs Co-Worker</h2>
+                <div class="comparison">
+                    <div class="comparison-box tool">
+                        <h3>Tool</h3>
+                        <ul>
+                            <li>Reactive</li>
+                            <li>On-demand</li>
+                            <li>Human executes</li>
+                        </ul>
+                    </div>
+                    <div class="comparison-box coworker">
+                        <h3>Co-Worker</h3>
+                        <ul>
+                            <li>Assigned work</li>
+                            <li>Proactive</li>
+                            <li>Human reviews</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">3 / 19</div>
+        </div>
+
+        <!-- Slide 1.3 -->
+        <div class="slide">
+            <img src="https://appsentinels.ai/wp-content/uploads/AppSentinels-logo2.png" alt="AppSentinels" class="logo">
+            <div class="slide-content">
+                <span class="section-tag section-1">Section 1</span>
+                <h2>How AI Is Used Today</h2>
+                <blockquote>AI today acts like a junior knowledge worker</blockquote>
+                <ul class="bullet-list">
+                    <li>Drafts</li>
+                    <li>Analyzes</li>
+                    <li>Codes</li>
+                    <li>Summarizes</li>
+                </ul>
+            </div>
+            <div class="slide-number">4 / 19</div>
+        </div>
+
+        <!-- Slide 1.4 -->
+        <div class="slide">
+            <img src="https://appsentinels.ai/wp-content/uploads/AppSentinels-logo2.png" alt="AppSentinels" class="logo">
+            <div class="slide-content">
+                <span class="section-tag section-1">Section 1</span>
+                <h2>Where This Is Headed</h2>
+                <blockquote>From prompting → assigning</blockquote>
+                <ul class="bullet-list">
+                    <li>Humans define intent</li>
+                    <li>AI executes end-to-end</li>
+                    <li>Humans approve</li>
+                </ul>
+            </div>
+            <div class="slide-number">5 / 19</div>
+        </div>
+
+        <!-- Slide 1.5 -->
+        <div class="slide">
+            <img src="https://appsentinels.ai/wp-content/uploads/AppSentinels-logo2.png" alt="AppSentinels" class="logo">
+            <div class="slide-content">
+                <span class="section-tag section-1">Section 1</span>
+                <h2>From Traditional SDLC to Agentic SDLC</h2>
+                <div class="agentic-diagram">
+                    <div class="agentic-flow">
+                        <div class="flow-step human-step">
+                            <div class="icon">👤</div>
+                            <h4>Define Intent</h4>
+                            <p>Human sets goals</p>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step ai-step">
+                            <div class="icon">🤖</div>
+                            <h4>Execute</h4>
+                            <p>AI builds & tests</p>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step ai-step">
+                            <div class="icon">🔄</div>
+                            <h4>Iterate</h4>
+                            <p>AI refines</p>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step human-step">
+                            <div class="icon">✓</div>
+                            <h4>Review</h4>
+                            <p>Human approves</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="highlight" style="text-align: center; margin-top: 30px;">This is delegation, not automation</p>
+            </div>
+            <div class="slide-number">6 / 19</div>
+        </div>
+
+        <!-- Slide 1.6 -->
+        <div class="slide">
+            <img src="https://appsentinels.ai/wp-content/uploads/AppSentinels-logo2.png" alt="AppSentinels" class="logo">
+            <div class="slide-content">
+                <span class="section-tag section-1">Section 1</span>
+                <h2>The Setup</h2>
+                <blockquote>
+                    We were managing for the left side<br>
+                    But we're already operating on the right
+                </blockquote>
+            </div>
+            <div class="slide-number">7 / 19</div>
+        </div>
+
+        <!-- Section 2: AI Changed the Work -->
+
+        <!-- Slide 2.1 -->
+        <div class="slide">
+            <img src="https://appsentinels.ai/wp-content/uploads/AppSentinels-logo2.png" alt="AppSentinels" class="logo">
+            <div class="slide-content">
+                <span class="section-tag section-2">Section 2</span>
+                <h2>AI Changed the Work, Not the Management Model</h2>
+                <blockquote>
+                    AI changed the work<br>
+                    Not the management model
+                </blockquote>
+                <p class="highlight">That gap is where friction begins</p>
+            </div>
+            <div class="slide-number">8 / 19</div>
+        </div>
+
+        <!-- Slide 2.2 -->
+        <div class="slide">
+            <img src="https://appsentinels.ai/wp-content/uploads/AppSentinels-logo2.png" alt="AppSentinels" class="logo">
+            <div class="slide-content">
+                <span class="section-tag section-2">Section 2</span>
+                <h2>Old Assumptions Still Running the System</h2>
+                <blockquote>We still assume:</blockquote>
+                <ul class="bullet-list">
+                    <li>Humans execute the work</li>
+                    <li>Managers control through visibility</li>
+                    <li>Process equals safety</li>
+                </ul>
+            </div>
+            <div class="slide-number">9 / 19</div>
+        </div>
+
+        <!-- Slide 2.3 -->
+        <div class="slide">
+            <img src="https://appsentinels.ai/wp-content/uploads/AppSentinels-logo2.png" alt="AppSentinels" class="logo">
+            <div class="slide-content">
+                <span class="section-tag section-2">Section 2</span>
+                <h2>Challenge #1: Process No Longer Fits</h2>
+                <blockquote>
+                    Workflows were designed for people<br>
+                    AI ignores handoffs and silos
+                </blockquote>
+                <ul class="bullet-list">
+                    <li>Fewer steps</li>
+                    <li>Faster loops</li>
+                    <li>Blurred checkpoints</li>
+                </ul>
+            </div>
+            <div class="slide-number">10 / 19</div>
+        </div>
+
+        <!-- Slide 2.4 -->
+        <div class="slide">
+            <img src="https://appsentinels.ai/wp-content/uploads/AppSentinels-logo2.png" alt="AppSentinels" class="logo">
+            <div class="slide-content">
+                <span class="section-tag section-2">Section 2</span>
+                <h2>Challenge #2: Accountability Becomes Unclear</h2>
+                <blockquote>
+                    AI produces outcomes<br>
+                    Humans still own responsibility
+                </blockquote>
+                <ul class="bullet-list">
+                    <li>Errors</li>
+                    <li>Bias</li>
+                    <li>Compliance</li>
+                </ul>
+            </div>
+            <div class="slide-number">11 / 19</div>
+        </div>
+
+        <!-- Slide 2.5 -->
+        <div class="slide">
+            <img src="https://appsentinels.ai/wp-content/uploads/AppSentinels-logo2.png" alt="AppSentinels" class="logo">
+            <div class="slide-content">
+                <span class="section-tag section-2">Section 2</span>
+                <h2>Challenge #3: Managers Aren't Trained for This</h2>
+                <blockquote>Managing humans ≠ managing AI agents</blockquote>
+                <ul class="bullet-list">
+                    <li>Less supervision</li>
+                    <li>More boundary-setting</li>
+                    <li>More judgment</li>
+                </ul>
+            </div>
+            <div class="slide-number">12 / 19</div>
+        </div>
+
+        <!-- Slide 2.6 -->
+        <div class="slide">
+            <img src="https://appsentinels.ai/wp-content/uploads/AppSentinels-logo2.png" alt="AppSentinels" class="logo">
+            <div class="slide-content">
+                <span class="section-tag section-2">Section 2</span>
+                <h2>The Choice</h2>
+                <blockquote>
+                    You can't stop the hybrid workforce<br>
+                    You can only design for it
+                </blockquote>
+            </div>
+            <div class="slide-number">13 / 19</div>
+        </div>
+
+        <!-- Section 3: Designing the Hybrid Workforce -->
+
+        <!-- Slide 3.1 -->
+        <div class="slide">
+            <img src="https://appsentinels.ai/wp-content/uploads/AppSentinels-logo2.png" alt="AppSentinels" class="logo">
+            <div class="slide-content">
+                <span class="section-tag section-3">Section 3</span>
+                <h2>Embracing the Hybrid Workforce</h2>
+                <blockquote>
+                    The hybrid workforce isn't coming<br>
+                    It's already here
+                </blockquote>
+                <p class="highlight">The question is how we lead it</p>
+            </div>
+            <div class="slide-number">14 / 19</div>
+        </div>
+
+        <!-- Slide 3.2 -->
+        <div class="slide">
+            <img src="https://appsentinels.ai/wp-content/uploads/AppSentinels-logo2.png" alt="AppSentinels" class="logo">
+            <div class="slide-content">
+                <span class="section-tag section-3">Section 3</span>
+                <h2>Principle #1: Accountability Stays Human</h2>
+                <blockquote>
+                    AI executes<br>
+                    Humans are accountable
+                </blockquote>
+                <p class="highlight">No exceptions</p>
+            </div>
+            <div class="slide-number">15 / 19</div>
+        </div>
+
+        <!-- Slide 3.3 -->
+        <div class="slide">
+            <img src="https://appsentinels.ai/wp-content/uploads/AppSentinels-logo2.png" alt="AppSentinels" class="logo">
+            <div class="slide-content">
+                <span class="section-tag section-3">Section 3</span>
+                <h2>Principle #2: Define Clear Roles</h2>
+                <div class="comparison">
+                    <div class="comparison-box human">
+                        <h3>Humans</h3>
+                        <ul>
+                            <li>Judgment</li>
+                            <li>Context</li>
+                            <li>Ethics</li>
+                        </ul>
+                    </div>
+                    <div class="comparison-box ai">
+                        <h3>AI</h3>
+                        <ul>
+                            <li>Speed</li>
+                            <li>Scale</li>
+                            <li>Pattern execution</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">16 / 19</div>
+        </div>
+
+        <!-- Slide 3.4 -->
+        <div class="slide">
+            <img src="https://appsentinels.ai/wp-content/uploads/AppSentinels-logo2.png" alt="AppSentinels" class="logo">
+            <div class="slide-content">
+                <span class="section-tag section-3">Section 3</span>
+                <h2>Principle #3: Rules Before Scale</h2>
+                <blockquote>Freedom inside a framework</blockquote>
+                <ul class="bullet-list">
+                    <li>What AI can do</li>
+                    <li>What AI cannot do</li>
+                    <li>When escalation is required</li>
+                </ul>
+            </div>
+            <div class="slide-number">17 / 19</div>
+        </div>
+
+        <!-- Slide 3.5 -->
+        <div class="slide">
+            <img src="https://appsentinels.ai/wp-content/uploads/AppSentinels-logo2.png" alt="AppSentinels" class="logo">
+            <div class="slide-content">
+                <span class="section-tag section-3">Section 3</span>
+                <h2>Principle #4: Managers Become Orchestrators</h2>
+                <blockquote>From supervision → orchestration</blockquote>
+                <ul class="bullet-list">
+                    <li>Set intent</li>
+                    <li>Set boundaries</li>
+                    <li>Review outcomes</li>
+                </ul>
+            </div>
+            <div class="slide-number">18 / 19</div>
+        </div>
+
+        <!-- Slide 3.6 - Closing -->
+        <div class="slide">
+            <img src="https://appsentinels.ai/wp-content/uploads/AppSentinels-logo2.png" alt="AppSentinels" class="logo">
+            <div class="slide-content section-intro">
+                <span class="section-tag section-3">Closing</span>
+                <h2>The Future Manager</h2>
+                <blockquote>
+                    The future manager leads people <em>and</em> systems
+                </blockquote>
+                <p class="highlight">Humans + AI working together</p>
+            </div>
+            <div class="slide-number">19 / 19</div>
+        </div>
+    </div>
+
+    <div class="nav-controls">
+        <button class="nav-btn" id="prevBtn">← Previous</button>
+        <button class="nav-btn" id="nextBtn">Next →</button>
+    </div>
+
+    <!-- Click areas for touch/click navigation -->
+    <div class="click-prev" id="clickPrev"></div>
+    <div class="click-next" id="clickNext"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var currentSlide = 0;
+            var slides = document.querySelectorAll('.slide');
+            var totalSlides = slides.length;
+            var progress = document.getElementById('progress');
+            var prevBtn = document.getElementById('prevBtn');
+            var nextBtn = document.getElementById('nextBtn');
+            var clickPrev = document.getElementById('clickPrev');
+            var clickNext = document.getElementById('clickNext');
+
+            function showSlide(n) {
+                // Remove active from current
+                for (var i = 0; i < slides.length; i++) {
+                    slides[i].classList.remove('active');
+                }
+
+                // Calculate new index
+                currentSlide = n;
+                if (currentSlide < 0) currentSlide = 0;
+                if (currentSlide >= totalSlides) currentSlide = totalSlides - 1;
+
+                // Show new slide
+                slides[currentSlide].classList.add('active');
+
+                // Update progress bar
+                progress.style.width = ((currentSlide + 1) / totalSlides * 100) + '%';
+
+                // Update button states
+                prevBtn.disabled = currentSlide === 0;
+                nextBtn.disabled = currentSlide === totalSlides - 1;
+
+                // Update button opacity
+                prevBtn.style.opacity = currentSlide === 0 ? '0.5' : '1';
+                nextBtn.style.opacity = currentSlide === totalSlides - 1 ? '0.5' : '1';
+            }
+
+            function nextSlide() {
+                if (currentSlide < totalSlides - 1) {
+                    showSlide(currentSlide + 1);
+                }
+            }
+
+            function prevSlide() {
+                if (currentSlide > 0) {
+                    showSlide(currentSlide - 1);
+                }
+            }
+
+            // Button clicks
+            prevBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                prevSlide();
+            });
+
+            nextBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                nextSlide();
+            });
+
+            // Click area navigation
+            clickPrev.addEventListener('click', prevSlide);
+            clickNext.addEventListener('click', nextSlide);
+
+            // Keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
+                    e.preventDefault();
+                    nextSlide();
+                } else if (e.key === 'ArrowLeft' || e.key === 'Backspace') {
+                    e.preventDefault();
+                    prevSlide();
+                }
+            });
+
+            // Touch swipe support
+            var touchStartX = 0;
+            var touchEndX = 0;
+
+            document.addEventListener('touchstart', function(e) {
+                touchStartX = e.changedTouches[0].screenX;
+            });
+
+            document.addEventListener('touchend', function(e) {
+                touchEndX = e.changedTouches[0].screenX;
+                if (touchEndX < touchStartX - 50) {
+                    nextSlide();
+                } else if (touchEndX > touchStartX + 50) {
+                    prevSlide();
+                }
+            });
+
+            // Initialize first slide
+            showSlide(0);
+        });
+    </script>
+</body>
+</html>
