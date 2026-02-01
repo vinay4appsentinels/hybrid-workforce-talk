@@ -18,29 +18,29 @@ body {
 }
 .logo { height: 24pt; }
 .content {
-  flex: 1; padding: 20pt 50pt;
+  flex: 1; padding: 16pt 50pt;
   display: flex; flex-direction: column;
 }
 h2 {
   color: #1a202c; font-size: 28pt; font-weight: bold;
-  margin: 0 0 18pt 0;
+  margin: 0 0 16pt 0;
 }
 .comparison {
-  display: flex; gap: 40pt; flex: 1;
+  display: flex; gap: 30pt; flex: 1;
 }
 .box {
-  flex: 1; background: #ffffff; padding: 18pt;
+  flex: 1; background: #ffffff; padding: 16pt;
   box-shadow: 0 2px 8px rgba(0,0,0,0.08);
 }
-.box.human { border-top: 5pt solid #3182ce; }
-.box.ai { border-top: 5pt solid #718096; }
+.box.can { border-top: 5pt solid #38a169; }
+.box.cannot { border-top: 5pt solid #e53e3e; }
 h3 {
-  color: #1a202c; font-size: 20pt; font-weight: bold;
-  margin: 0 0 20pt 0;
+  color: #1a202c; font-size: 18pt; font-weight: bold;
+  margin: 0 0 12pt 0;
 }
 ul { list-style: none; margin: 0; padding: 0; }
 li {
-  color: #4a5568; font-size: 18pt; padding: 10pt 0;
+  color: #4a5568; font-size: 15pt; padding: 7pt 0;
   border-bottom: 1pt solid #e2e8f0;
 }
 li:last-child { border-bottom: none; }
@@ -52,22 +52,24 @@ li:last-child { border-bottom: none; }
   <img src="logo.png" class="logo">
 </div>
 <div class="content">
-  <h2>Framework: Roles</h2>
+  <h2>Data & Security Boundaries</h2>
   <div class="comparison">
-    <div class="box human">
-      <h3>Humans</h3>
+    <div class="box can">
+      <h3>Can Share</h3>
       <ul>
-        <li>Judgment</li>
-        <li>Context</li>
-        <li>Ethics</li>
+        <li>Public documentation and code</li>
+        <li>General technical questions</li>
+        <li>Anonymized examples</li>
+        <li>Open-source references</li>
       </ul>
     </div>
-    <div class="box ai">
-      <h3>AI</h3>
+    <div class="box cannot">
+      <h3>Cannot Share</h3>
       <ul>
-        <li>Speed</li>
-        <li>Scale</li>
-        <li>Pattern execution</li>
+        <li>Customer data and PII</li>
+        <li>Credentials and API keys</li>
+        <li>Proprietary business logic</li>
+        <li>Internal security configs</li>
       </ul>
     </div>
   </div>

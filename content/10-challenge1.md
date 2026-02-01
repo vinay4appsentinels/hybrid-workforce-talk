@@ -1,14 +1,17 @@
 ---
-slide: 10
+slide: 8
 section: Management Gap
-template: quote-with-bullets
+template: quote
 ---
 
-# Gap: Process
+# The Choice
 
-> Workflows were designed for people
-> AI ignores handoffs and silos
+> You can't stop the hybrid workforce
+> You can only design for it
 
-- Fewer steps
-- Faster loops
-- Blurred checkpoints
+## Notes
+- This is the transition point in the talk
+- Teams are already using AI — with or without official policy
+- Fighting it creates shadow AI usage and more risk
+- The only path forward is intentional design
+- Next section: practical frameworks to make it work

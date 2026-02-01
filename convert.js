@@ -15,22 +15,14 @@ async function createPresentation() {
         'slide01-title.html',
         'slide02-shift.html',
         'slide03-tool-vs-coworker.html',
-        'slide04-how-ai-used.html',
-        'slide05-where-headed.html',
-        'slide06-agentic-sdlc.html',
-        'slide07-setup.html',
-        'slide08-section2-intro.html',
-        'slide09-old-assumptions.html',
-        'slide10-challenge1.html',
-        'slide11-challenge2.html',
-        'slide12-challenge3.html',
-        'slide13-choice.html',
-        'slide14-section3-intro.html',
-        'slide15-principle1.html',
-        'slide16-principle2.html',
-        'slide17-principle3.html',
-        'slide18-principle4.html',
-        'slide19-closing.html'
+        'slide04-ai-today-tomorrow.html',
+        'slide05-agentic-sdlc.html',
+        'slide06-section2-intro.html',
+        'slide07-three-gaps.html',
+        'slide08-choice.html',
+        'slide09-four-pillars.html',
+        'slide10-data-security.html',
+        'slide11-closing.html'
     ];
 
     for (let i = 0; i < slideFiles.length; i++) {

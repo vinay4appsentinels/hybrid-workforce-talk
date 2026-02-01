@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+html { background: #ffffff; }
+body {
+  width: 720pt; height: 405pt; margin: 0; padding: 0;
+  background: #f8fafc; font-family: Arial, sans-serif;
+  display: flex; flex-direction: column;
+}
+.top-bar {
+  background: #dbeafe; padding: 12pt 40pt;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.section-tag {
+  color: #1e40af; font-size: 11pt; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.logo { height: 24pt; }
+.content {
+  flex: 1; padding: 8pt 50pt 38pt 50pt;
+  display: flex; flex-direction: column;
+}
+h2 {
+  color: #1a202c; font-size: 26pt; font-weight: bold;
+  margin: 0 0 10pt 0;
+}
+.comparison {
+  display: flex; gap: 30pt; flex: 1;
+}
+.box {
+  flex: 1; background: #ffffff; padding: 16pt;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.box.today { border-top: 5pt solid #3182ce; }
+.box.tomorrow { border-top: 5pt solid #2c5282; }
+h3 {
+  color: #1a202c; font-size: 20pt; font-weight: bold;
+  margin: 0 0 12pt 0;
+}
+ul { list-style: none; margin: 0; padding: 0; }
+li {
+  color: #4a5568; font-size: 14pt; padding: 6pt 0;
+  border-bottom: 1pt solid #e2e8f0;
+}
+li:last-child { border-bottom: none; }
+.highlight {
+  color: #3182ce; font-size: 14pt; font-style: italic;
+  margin-top: 12pt; text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <p class="section-tag">AI as Co-Worker</p>
+  <img src="logo.png" class="logo">
+</div>
+<div class="content">
+  <h2>AI: Today and Tomorrow</h2>
+  <div class="comparison">
+    <div class="box today">
+      <h3>Today</h3>
+      <ul>
+        <li>Writes tests and debugs failures</li>
+        <li>Generates documentation inline</li>
+        <li>Navigates complex codebases</li>
+        <li>Ships real features to production</li>
+      </ul>
+    </div>
+    <div class="box tomorrow">
+      <h3>Tomorrow</h3>
+      <ul>
+        <li>Humans define intent, AI executes</li>
+        <li>Multi-agent teams work in parallel</li>
+        <li>AI handles hours-long tasks autonomously</li>
+        <li>Engineers orchestrate, not implement</li>
+      </ul>
+    </div>
+  </div>
+  <p class="highlight">This is already happening — it's a matter of adoption across your organization</p>
+</div>
+</body>
+</html>

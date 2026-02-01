@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+html { background: #ffffff; }
+body {
+  width: 720pt; height: 405pt; margin: 0; padding: 0;
+  background: #f8fafc; font-family: Arial, sans-serif;
+  display: flex; flex-direction: column;
+}
+.top-bar {
+  background: #dbeafe; padding: 12pt 40pt;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.section-tag {
+  color: #1e40af; font-size: 11pt; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.logo { height: 24pt; }
+.content {
+  flex: 1; padding: 16pt 40pt;
+  display: flex; flex-direction: column;
+}
+h2 {
+  color: #1a202c; font-size: 26pt; font-weight: bold;
+  margin: 0 0 16pt 0;
+}
+.columns {
+  display: flex; gap: 20pt; flex: 1;
+}
+.column {
+  flex: 1; background: #ffffff; border-radius: 8pt;
+  padding: 16pt; box-shadow: 0 2pt 4pt rgba(0,0,0,0.1);
+  border-top: 4pt solid #3182ce;
+}
+.column h3 {
+  color: #1e40af; font-size: 16pt; font-weight: 700;
+  margin: 0 0 12pt 0;
+}
+.column ul {
+  list-style: none; margin: 0; padding: 0;
+}
+.column li {
+  color: #4a5568; font-size: 12pt; padding: 5pt 0;
+  padding-left: 14pt; position: relative;
+}
+.column li::before {
+  content: ""; position: absolute; left: 0; top: 10pt;
+  width: 6pt; height: 6pt; background: #3182ce; border-radius: 50%;
+}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <p class="section-tag">Management Gap</p>
+  <img src="logo.png" class="logo">
+</div>
+<div class="content">
+  <h2>Three Gaps</h2>
+  <div class="columns">
+    <div class="column">
+      <h3>Process</h3>
+      <ul>
+        <li>AI ignores handoffs and silos</li>
+        <li>Fewer steps, faster loops</li>
+        <li>Blurred checkpoints</li>
+      </ul>
+    </div>
+    <div class="column">
+      <h3>Accountability</h3>
+      <ul>
+        <li>AI produces outcomes</li>
+        <li>Humans own responsibility</li>
+        <li>Errors, bias, compliance</li>
+      </ul>
+    </div>
+    <div class="column">
+      <h3>Skills</h3>
+      <ul>
+        <li>Managing AI ≠ managing humans</li>
+        <li>Less supervision needed</li>
+        <li>More boundary-setting and judgment</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</body>
+</html>

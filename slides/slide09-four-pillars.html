@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+html { background: #ffffff; }
+body {
+  width: 720pt; height: 405pt; margin: 0; padding: 0;
+  background: #f8fafc; font-family: Arial, sans-serif;
+  display: flex; flex-direction: column;
+}
+.top-bar {
+  background: #dbeafe; padding: 12pt 40pt;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.section-tag {
+  color: #1e40af; font-size: 11pt; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.logo { height: 24pt; }
+.content {
+  flex: 1; padding: 14pt 30pt;
+  display: flex; flex-direction: column;
+}
+h2 {
+  color: #1a202c; font-size: 24pt; font-weight: bold;
+  margin: 0 0 12pt 0;
+}
+.pillars {
+  display: flex; gap: 16pt; flex: 1;
+}
+.pillar {
+  flex: 1; background: #ffffff; padding: 12pt;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border-top: 4pt solid #3182ce;
+}
+h3 {
+  color: #1a202c; font-size: 14pt; font-weight: bold;
+  margin: 0 0 10pt 0;
+}
+ul { list-style: none; margin: 0; padding: 0; }
+li {
+  color: #4a5568; font-size: 12pt; padding: 4pt 0;
+}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <p class="section-tag">Hybrid Design</p>
+  <img src="logo.png" class="logo">
+</div>
+<div class="content">
+  <h2>Four Pillars of Hybrid Design</h2>
+  <div class="pillars">
+    <div class="pillar">
+      <h3>Accountability</h3>
+      <ul>
+        <li>AI executes</li>
+        <li>Humans own outcomes</li>
+        <li>No exceptions</li>
+      </ul>
+    </div>
+    <div class="pillar">
+      <h3>Roles</h3>
+      <ul>
+        <li>Humans: judgment, context, ethics</li>
+        <li>AI: speed, scale, patterns</li>
+      </ul>
+    </div>
+    <div class="pillar">
+      <h3>Guardrails</h3>
+      <ul>
+        <li>What AI can do</li>
+        <li>What AI cannot do</li>
+        <li>When to escalate</li>
+      </ul>
+    </div>
+    <div class="pillar">
+      <h3>Orchestration</h3>
+      <ul>
+        <li>Set intent</li>
+        <li>Set boundaries</li>
+        <li>Review outcomes</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</body>
+</html>

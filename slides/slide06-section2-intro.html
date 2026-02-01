@@ -18,11 +18,11 @@ body {
 }
 .logo { height: 24pt; }
 .content {
-  flex: 1; padding: 16pt 50pt 36pt 50pt;
+  flex: 1; padding: 20pt 50pt;
   display: flex; flex-direction: column; justify-content: center;
 }
 h2 {
-  color: #1a202c; font-size: 30pt; font-weight: bold;
+  color: #1a202c; font-size: 28pt; font-weight: bold;
   margin: 0 0 18pt 0;
 }
 .quote-box {
@@ -30,17 +30,21 @@ h2 {
   margin: 0 0 18pt 0;
 }
 .quote {
-  color: #2d3748; font-size: 22pt; font-weight: 600;
-  margin: 0; line-height: 1.4;
+  color: #2d3748; font-size: 20pt; font-weight: 600;
+  margin: 0;
 }
 ul { list-style: none; margin: 0; padding: 0; }
 li {
-  color: #4a5568; font-size: 18pt; padding: 6pt 0;
+  color: #4a5568; font-size: 16pt; padding: 6pt 0;
   display: flex; align-items: center;
 }
 .bullet {
   background: #3182ce; width: 10pt; height: 10pt;
   margin-right: 16pt;
+}
+.highlight {
+  color: #3182ce; font-size: 16pt; font-style: italic;
+  margin: 18pt 0 0 0;
 }
 </style>
 </head>
@@ -50,16 +54,17 @@ li {
   <img src="logo.png" class="logo">
 </div>
 <div class="content">
-  <h2>Gap: Process</h2>
+  <h2>The Management Gap</h2>
   <div class="quote-box">
-    <p class="quote">Workflows were designed for people</p>
-    <p class="quote">AI ignores handoffs and silos</p>
+    <p class="quote">AI changed the work — not the management model</p>
   </div>
+  <p style="color: #4a5568; font-size: 16pt; margin: 0 0 10pt 0;">We still assume:</p>
   <ul>
-    <li><div class="bullet"></div>Fewer steps</li>
-    <li><div class="bullet"></div>Faster loops</li>
-    <li><div class="bullet"></div>Blurred checkpoints</li>
+    <li><div class="bullet"></div>Humans execute the work</li>
+    <li><div class="bullet"></div>Managers control through visibility</li>
+    <li><div class="bullet"></div>Process equals safety</li>
   </ul>
+  <p class="highlight">That gap is where friction begins</p>
 </div>
 </body>
 </html>
